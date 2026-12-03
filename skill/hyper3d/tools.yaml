@@ -501,6 +501,7 @@ tools:
         properties:
           prompt:
             type: string
+            description: The provider documents a 1024-character maximum; the local runtime does not enforce it.
           escore:
             type: number
             minimum: 0
@@ -559,7 +560,9 @@ tools:
         items:
           type: string
           minLength: 1
-        description: Absolute image paths on the adapter machine; one to five PNG/JPEG/WebP or documented image files, each under 100 MiB.
+        description: Absolute image paths on the adapter machine; one to five PNG/JPEG/WebP or documented image files.
+          The provider requires each file to be smaller than 100 MB; the local check accepts up to 100 MiB.
+          The provider schema permits up to five images, but its Input prose says exactly one.
     required:
     - model_path
     - image_paths

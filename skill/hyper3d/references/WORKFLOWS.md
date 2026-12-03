@@ -75,10 +75,14 @@ can be `Quad`, `Raw` or `NGon`. PolyGen uses the same status, download and
 cross-DCC descriptor flow as other asynchronous generation tasks.
 
 For `hyper3d__create_texture_task`, supply the local mesh in `model_path`,
-and one to five reference images in `image_paths`, plus the optional prompt.
+and reference images in `image_paths`, plus the optional prompt. The local runtime
+accepts one to five images; the provider schema allows up to five but its Input
+prose says exactly one, so current multi-image acceptance is unverified.
 Use `image_label` when the image viewing directions are known. Each texture
-image and the model must be smaller than 100 MiB. Consult [API constraints](API.md)
-before choosing format-specific options.
+image and the model must be smaller than 100 MB according to the provider. The
+local check accepts files up to and including 100 MiB, so passing it does not
+establish provider acceptance. Consult [API constraints](API.md) before choosing
+format-specific options.
 
 ## Clean Topology (website)
 

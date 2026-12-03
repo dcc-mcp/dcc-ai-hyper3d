@@ -12,7 +12,7 @@ texture generation, task queries and local asset delivery to any adapter.
 | `create_agentic_task` | Image-driven Agentic Beta, basic/standard/pro, automatic or explicit route |
 | `create_polygen_task` | Low-poly generation from Rodin assets, models, images or text |
 | `create_bang_task` | Split/process an existing Rodin asset or uploaded model, with topology controls |
-| `create_texture_task` | Generate textures from an uploaded model and one to five reference images |
+| `create_texture_task` | Generate textures from an uploaded model and reference images; local runtime accepts one to five |
 | `get_task_status` | Query every sub-job using the returned subscription key |
 | `get_download_links` | Obtain fresh temporary result URLs |
 | `get_balance` | Read account balance and paginated usage history |
@@ -48,7 +48,11 @@ The source repository can be installed at an explicitly reviewed commit:
 dcc-mcp-cli marketplace add-repo dcc-mcp/dcc-ai-hyper3d --commit <FULL_40_CHARACTER_COMMIT_SHA> --dcc any
 ```
 
-After the official catalog entry is merged, install through the shared catalog:
+The [official catalog entry](https://github.com/dcc-mcp/marketplace/blob/f6d998c43da1654b7ea264f9d903d529fd0a4b35/marketplace.json#L541-L566) was version 0.1.2 as of 2026-12-03,
+pinned to an eight-tool source revision without PolyGen. This repository's
+default-branch 0.1.4 skill had nine tools at that date; use a reviewed source commit when you
+need that newer contract. To request the catalog entry through the shared
+catalog, use:
 
 ```text
 dcc-mcp-cli marketplace install dcc-ai-hyper3d --dcc all
@@ -78,8 +82,10 @@ Submit `create_rodin_task` with, for example:
 }
 ```
 
-All official provider options are declared inside `parameters`, preserving
-their exact names. Add `image_paths` for image/multiview input. Model uploads
+Supported provider options are declared inside `parameters`, preserving their
+exact names; consult the tool schema for its current coverage. For example, the
+provider documents texture `preview_render`, which this bundle does not expose.
+Add `image_paths` for image/multiview input. Model uploads
 use `model_path`. Paths are local to the adapter machine. An omitted Rodin tier
 uses `Gen-2.5-Medium` explicitly, rather than the provider's legacy default.
 

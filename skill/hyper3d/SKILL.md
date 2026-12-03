@@ -36,8 +36,9 @@ commit them. Calls use the fixed `https://api.hyper3d.com/api/v2` endpoint.
    `create_polygen_task` for Low-poly generation from a Rodin asset, uploaded
    mesh, reference images or text;
    `create_bang_task` for topology/material processing of an existing Rodin asset
-   or uploaded mesh; `create_texture_task` for textures on an uploaded mesh with
-   one to five reference images.
+   or uploaded mesh; `create_texture_task` for textures on an uploaded mesh.
+   The local runtime accepts one to five reference images; the provider schema
+   and Input prose disagree on the count. See [API coverage](references/API.md).
    For **Clean Topology** (`Fast` / `Legacy`) requests, read the
    [website workflow](references/WORKFLOWS.md#clean-topology-website): no public
    API contract for that named operation was found as of 2026-11-06. Do not

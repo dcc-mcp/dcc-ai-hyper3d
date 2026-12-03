@@ -104,14 +104,18 @@ the standard status and download lifecycle. [Low-poly](https://docs.hyper3d.ai/e
 
 ## Texture generation
 
-`POST /rodin_texture_only` requires one `model` and one to five repeated
-`images` parts. Each image and the model must be smaller than 100 MiB. Images
+`POST /rodin_texture_only` requires one `model`. The local runtime sends one
+to five repeated `images` parts. The provider specifies each image and the model must be smaller
+than 100 MB. The local check accepts files up to and including 100 MiB; passing
+it does not establish that the provider will accept a file. As of 2026-12-03, the
+provider request schema allows up to five images, while its Input prose says exactly one. The local
+runtime accepts one to five; current multi-image acceptance is unverified. Images
 support JPEG, PNG, WebP, TIFF, GIF, AVIF, HEIC, HEIF, BMP and JPEG 2000. Models
 support OBJ, STL, glTF/GLB, FBX and USDZ.
 
 | Field | Values / limits |
 | --- | --- |
-| `prompt` | optional string |
+| `prompt` | optional string; provider documents a 1024-character maximum, not enforced locally |
 | `escore` | number 0–10; default 3.5 |
 | `reference_scale` | number 0.5–1; default 1 |
 | `hd_texture`, `uhd_texture`, `texture_delight` | boolean; default false |
@@ -122,7 +126,7 @@ support OBJ, STL, glTF/GLB, FBX and USDZ.
 | `resolution` | `Basic` (default),`High` |
 | `image_label` | array matched to the uploaded images, using the standard direction labels |
 
-Basic/High means 2K/4K normally, 6K/12K in extreme-high mode. The schema includes Hybrid despite prose omitting it. [Generate Texture](https://docs.hyper3d.ai/en/api-specification/generate-texture)
+Basic/High means 2K/4K normally, 6K/12K in extreme-high mode. The provider schema includes Hybrid despite prose omitting it. The provider also documents `preview_render`, which this bundle does not expose for texture generation. [Generate Texture](https://docs.hyper3d.ai/en/api-specification/generate-texture)
 
 ## Bang
 
