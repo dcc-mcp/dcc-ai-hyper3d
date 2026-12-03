@@ -34,8 +34,12 @@ Website and native-plugin feature parity requires separate acceptance.
 
 ## Install
 
-Requires Python 3.7+, `dcc-mcp-core>=0.20.44`, a current `dcc-mcp-cli`,
-network access and a Hyper3D API account. The bundle adds no Python dependency.
+Requires Python 3.7+, `dcc-mcp-core>=0.20.44`, network access and a Hyper3D
+API account. The bundle adds no Python dependency. The CLI examples use the
+standalone `dccmcp` CLI. If it is missing, inspect and follow the [official CLI installation
+instructions](https://github.com/dcc-mcp/dcc-mcp-cli#install). Older Core
+installations may provide only `dcc-mcp-cli`; verify the resolved `dccmcp`
+executable and version before using the examples.
 
 Set **`HYPER3D_API_KEY`** in the environment of the process running the skill
 before starting the adapter. The provider's `RODIN_API_KEY` spelling is also
@@ -45,7 +49,7 @@ tool argument.
 The source repository can be installed at an explicitly reviewed commit:
 
 ```text
-dcc-mcp-cli marketplace add-repo dcc-mcp/dcc-ai-hyper3d --commit <FULL_40_CHARACTER_COMMIT_SHA> --dcc any
+dccmcp marketplace add-repo dcc-mcp/dcc-ai-hyper3d --commit <FULL_40_CHARACTER_COMMIT_SHA> --dcc any
 ```
 
 The [official catalog entry](https://github.com/dcc-mcp/marketplace/blob/f6d998c43da1654b7ea264f9d903d529fd0a4b35/marketplace.json#L541-L566) was version 0.1.2 as of 2026-12-03,
@@ -55,7 +59,7 @@ need that newer contract. To request the catalog entry through the shared
 catalog, use:
 
 ```text
-dcc-mcp-cli marketplace install dcc-ai-hyper3d --dcc all
+dccmcp marketplace install dcc-ai-hyper3d --dcc all
 ```
 
 Alternatively clone this repository and add its absolute `skill` directory to
@@ -112,7 +116,7 @@ integration's code. It does not grant rights to uploaded/generated content.
 ```text
 python -m pip install dcc-mcp-core==0.20.44 pyyaml jsonschema
 python -m unittest discover -s tests -v
-dcc-mcp-cli lint skill/hyper3d --warnings-as-errors --no-update-maintenance
+dccmcp lint skill/hyper3d --warnings-as-errors --no-update-maintenance
 ```
 
 Tests use offline fixtures and do not spend account credits. CI checks Python
