@@ -41,6 +41,10 @@ instructions](https://github.com/dcc-mcp/dcc-mcp-cli#install). Older Core
 installations may provide only `dcc-mcp-cli`; verify the resolved `dccmcp`
 executable and version before using the examples.
 
+Use the standalone `dccmcp` CLI as the standard installation path. Install the
+reviewed source revision or the catalog entry with the commands below, then
+reload skill discovery in the target adapter.
+
 Set **`HYPER3D_API_KEY`** in the environment of the process running the skill
 before starting the adapter. The provider's `RODIN_API_KEY` spelling is also
 accepted. Store the credential outside this repository; never pass it as a
@@ -62,10 +66,12 @@ catalog, use:
 dccmcp marketplace install dcc-ai-hyper3d --dcc all
 ```
 
-Alternatively clone this repository and add its absolute `skill` directory to
-`DCC_MCP_SKILL_PATHS` for the adapter process. Separate multiple paths with
-the platform's path separator. Restart or reload skill discovery, search for
-`hyper3d`, then load the skill and use the tool slugs it returns.
+Host-side fallback only: clone this repository and add its absolute `skill`
+directory to `DCC_MCP_SKILL_PATHS` for the adapter process when the CLI cannot
+run inside the host. Separate multiple paths with the platform's path
+separator. Restart or reload skill discovery, search for `hyper3d`, then load
+the skill and use the tool slugs it returns. This is not the standard install
+path and does not manage skill versions for other DCC hosts.
 
 Shared installation makes the same tools available to Maya, Blender, Houdini,
 3ds Max, Unreal and other DCC-MCP adapters. The adapter owns native scene
